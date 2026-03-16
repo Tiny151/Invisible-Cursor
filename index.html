@@ -1,5 +1,5 @@
 <div id="game-board">
-    <div id="target">CLICK ME</div>
+    <div id="target">🦟</div>
     <div id="score">Score: 0</div>
 </div>
 
@@ -47,4 +47,5 @@
     });
 
     moveTarget(); // Initial position
+    target.style.transform = `scale(${1 - score * 0.05})`;
 </script>
