@@ -1,0 +1,50 @@
+<div id="game-board">
+    <div id="target">CLICK ME</div>
+    <div id="score">Score: 0</div>
+</div>
+
+<style>
+    /* CSS */
+    body {
+        margin: 0;
+        background: #1a1a1a;
+        color: white;
+        font-family: sans-serif;
+        overflow: hidden;
+        cursor: none; /* This hides the cursor! */
+    }
+    #target {
+        position: absolute;
+        padding: 15px;
+        background: #ff4757;
+        border-radius: 8px;
+        font-weight: bold;
+        user-select: none;
+    }
+    #score {
+        padding: 20px;
+        font-size: 24px;
+    }
+</style>
+
+<script>
+    // JS
+    const target = document.getElementById("target");
+    const scoreElement = document.getElementById("score");
+    let score = 0;
+
+    function moveTarget() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        target.style.left = `${x}px`;
+        target.style.top = `${y}px`;
+    }
+
+    target.addEventListener("mousedown", () => {
+        score++;
+        scoreElement.innerText = `Score: ${score}`;
+        moveTarget();
+    });
+
+    moveTarget(); // Initial position
+</script>
